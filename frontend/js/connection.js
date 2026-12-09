@@ -10,7 +10,7 @@
  */
 import { config } from "./config.js";
 
-const KEY = "waypoint.backend-url";
+const KEY = "jobassist.backend-url";
 
 function storage() {
   try {
@@ -97,7 +97,7 @@ export async function testBackend(url, fetchImpl = (...a) => fetch(...a)) {
   }
   if (!response.ok || body?.status !== "ok") {
     throw new Error(
-      `Something answered, but it isn't the Waypoint backend (status ${response.status}).`,
+      `Something answered, but it isn't the JobAssist backend (status ${response.status}).`,
     );
   }
   return true;

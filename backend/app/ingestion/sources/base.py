@@ -19,7 +19,7 @@ from datetime import datetime
 
 import httpx
 
-USER_AGENT = "Waypoint/1.0 (personal job search tracker; one request at a time)"
+USER_AGENT = "JobAssist/1.0 (personal job search tracker; one request at a time)"
 
 
 class Invalid(ValueError):

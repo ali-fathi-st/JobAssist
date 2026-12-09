@@ -62,12 +62,12 @@ test("uses config.js until a backend is saved in this browser", () => {
 
 test("an invalid saved address is ignored and removed", () => {
   const store = memoryStorage();
-  store.setItem("waypoint.backend-url", "http://evil.example");
+  store.setItem("jobassist.backend-url", "http://evil.example");
   assert.equal(resolveConnection(base, store).apiMode, "mock");
-  assert.equal(store.getItem("waypoint.backend-url"), null);
+  assert.equal(store.getItem("jobassist.backend-url"), null);
 });
 
-test("testBackend checks it's really Waypoint", async () => {
+test("testBackend checks it's really JobAssist", async () => {
   const ok = async () => ({
     ok: true,
     status: 200,
@@ -84,7 +84,7 @@ test("testBackend checks it's really Waypoint", async () => {
   assert.equal(await testBackend("http://localhost:8000", ok), true);
   await assert.rejects(
     testBackend("http://localhost:8000", other),
-    /isn't the Waypoint backend/,
+    /isn't the JobAssist backend/,
   );
   await assert.rejects(
     testBackend("http://localhost:8000", down),

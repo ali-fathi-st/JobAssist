@@ -144,7 +144,7 @@ async function startApplication(button, job) {
 }
 
 function renderJob(job) {
-  document.title = `${job.title} | Waypoint`;
+  document.title = `${job.title} | JobAssist`;
   $("#job-title").textContent = job.title;
   const salary = formatSalary(
     job.salary_min,

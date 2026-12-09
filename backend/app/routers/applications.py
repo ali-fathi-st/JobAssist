@@ -3,7 +3,7 @@ Applications: the six operations, with every rule from docs/06 enforced here.
 
   * One application per job (409 on a second one).
   * "applied" only through confirm-submission, which records that YOU
-    submitted it on the employer's site. Waypoint never submits anything.
+    submitted it on the employer's site. JobAssist never submits anything.
   * Only the moves in app/services/rules.py are allowed; closed stays closed.
   * Follow-ups only while applied or interviewing; cleared on any other status.
   * Every change writes an event, so the timeline is a complete history.

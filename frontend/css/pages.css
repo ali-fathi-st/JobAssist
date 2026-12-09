@@ -3,7 +3,7 @@
    Grouped by page; each group starts with a comment naming it.
    ========================================================================= */
 
-/* ---- Dashboard: "How Waypoint works" ---- */
+/* ---- Dashboard: "How JobAssist works" ---- */
 .howto ol {
   display: grid;
   gap: var(--space-4);

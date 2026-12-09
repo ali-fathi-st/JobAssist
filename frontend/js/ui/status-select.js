@@ -2,7 +2,7 @@
  * The "Move to..." dropdown for an application. It lists only the statuses
  * the application can move to next. "Applied" is never a direct option:
  * "Record as applied..." opens the confirmation step instead, because
- * Waypoint must never claim an application was sent without the user
+ * JobAssist must never claim an application was sent without the user
  * confirming they sent it.
  */
 import { h } from "../lib/dom.js";

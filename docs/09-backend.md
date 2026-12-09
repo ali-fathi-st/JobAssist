@@ -1,6 +1,6 @@
 # 9. The backend
 
-The FastAPI server behind Waypoint. It keeps everything in PostgreSQL,
+The FastAPI server behind JobAssist. It keeps everything in PostgreSQL,
 collects real postings from job boards, scores them against your profile, and
 answers every request the website makes.
 
@@ -36,8 +36,8 @@ docker compose up -d
 ```
 
 That starts PostgreSQL. `docker compose ps` should show `db` as **healthy**
-after a few seconds. It creates two databases: `waypoint` for your data and
-`waypoint_test`, which the tests wipe constantly.
+after a few seconds. It creates two databases: `jobassist` for your data and
+`jobassist_test`, which the tests wipe constantly.
 
 Make a virtual environment (a folder with this project's Python packages) and
 install:
@@ -100,7 +100,7 @@ Stop with `Ctrl+C`. Your data stays in Docker until you delete it.
 
 ## 3. Point the website at it
 
-**On the published site** (https://ali-fathi-st.github.io/waypoint/):
+**On the published site** (https://ali-fathi-st.github.io/JobAssist/):
 
 1. Start the backend (section 2).
 2. Open the site, go to **Settings → Developer → Your backend**. The address
@@ -143,7 +143,7 @@ Then, in this order:
 
 ## 4. Collect real jobs
 
-Waypoint only uses official public job APIs and feeds. It never scrapes
+JobAssist only uses official public job APIs and feeds. It never scrapes
 pages, logs in, or gets around anything, and it reads a site's feed only
 where that site's robots.txt allows it.
 
@@ -216,13 +216,13 @@ Docker Desktop must be running at that time (set it to start when you log in).
 **Windows**, Task Scheduler, from PowerShell (change the path to yours):
 
 ```
-schtasks /Create /SC DAILY /ST 07:00 /TN "Waypoint collect" /TR "cmd /c cd /d C:\Users\you\waypoint\backend && .venv\Scripts\python.exe -m app.ingestion.run >> collect.log 2>&1"
+schtasks /Create /SC DAILY /ST 07:00 /TN "JobAssist collect" /TR "cmd /c cd /d C:\Users\you\JobAssist\backend && .venv\Scripts\python.exe -m app.ingestion.run >> collect.log 2>&1"
 ```
 
 **Mac**, cron: run `crontab -e` and add (change the path to yours):
 
 ```
-0 7 * * * cd /Users/you/waypoint/backend && .venv/bin/python -m app.ingestion.run >> collect.log 2>&1
+0 7 * * * cd /Users/you/JobAssist/backend && .venv/bin/python -m app.ingestion.run >> collect.log 2>&1
 ```
 
 `collect.log` in the backend folder keeps each run's summary.
@@ -269,7 +269,7 @@ for job in api.get("/jobs", params={"review_status": "new", "min_score": 80}).js
 
 The same rules apply to scripts as to the website: one application per job,
 "applied" only through confirm-submission, and only the allowed status moves.
-Waypoint never sends anything to an employer.
+JobAssist never sends anything to an employer.
 
 ## 7. How it works
 
@@ -374,7 +374,7 @@ pytest tests/test_ingestion.py # one file
 pytest -k follow_up            # tests whose names match
 ```
 
-They use the `waypoint_test` database, reset before every test, and recorded
+They use the `jobassist_test` database, reset before every test, and recorded
 job-board responses, so they never touch your data or the internet.
 
 | File | Checks |
@@ -402,9 +402,9 @@ Responses are also checked against the field lists in
 - [x] Every query parameterized; all input validated (FastAPI/Pydantic), with database constraints behind it.
 - [x] Uploads checked by content (real PDF or .docx), limited to 5 MB, stored under random names in `backend/storage/` (git ignores it), never served or linked.
 - [x] Descriptions from job boards handled as untrusted plain text.
-- [x] CORS allows only the sites listed in `CORS_ORIGINS`, and changes sent by a browser from any other site are refused (so a web page you happen to visit can't post to your local Waypoint). Scripts aren't affected.
+- [x] CORS allows only the sites listed in `CORS_ORIGINS`, and changes sent by a browser from any other site are refused (so a web page you happen to visit can't post to your local JobAssist). Scripts aren't affected.
 - [x] The API only answers to the host names in `ALLOWED_HOSTS` (blocks DNS-rebinding tricks).
-- [x] Waypoint never submits applications or contacts anyone; "applied" means you confirmed you did it.
+- [x] JobAssist never submits applications or contacts anyone; "applied" means you confirmed you did it.
 - [x] Export everything (`GET /export`, Settings → Account) and delete everything, including uploaded files (`DELETE /data`).
 - [x] Nothing personal is logged. Collection logs name the source and board only.
 
@@ -415,7 +415,7 @@ which are deleted after 30 days.
 
 | Missing | What it means |
 | --- | --- |
-| **Sign-in** | Waypoint is single-user and assumes only you can reach it. `uvicorn` listens on your computer only (127.0.0.1) by default; keep it that way. **Add sign-in before hosting it anywhere.** This is the one blocker for putting it online. |
+| **Sign-in** | JobAssist is single-user and assumes only you can reach it. `uvicorn` listens on your computer only (127.0.0.1) by default; keep it that way. **Add sign-in before hosting it anywhere.** This is the one blocker for putting it online. |
 | Hosting | Runs on your computer. Hosting needs sign-in, `https://`, a managed PostgreSQL, and cloud file storage (replace the three functions in `services/storage.py`). |
 | Adzuna, live | Greenhouse, Lever, Ashby and the Government of Alberta feeds were checked against the live services (2026-11-19). Adzuna follows its documented format and is tested on recorded responses, but needs your key to try live. If its first run shows errors, `GET /api/v1/ingestion/runs` says why. |
 | Adzuna descriptions | Adzuna only returns a short snippet, so its jobs show fewer skills and less precise scores. |
@@ -429,7 +429,7 @@ which are deleted after 30 days.
 | --- | --- | --- |
 | `connection refused` / `Can't reach the test database` | PostgreSQL isn't running | `docker compose up -d` and wait for **healthy** |
 | `port is already allocated` (Docker) | Another PostgreSQL uses port 5432 | Stop it, or change `"5432:5432"` to `"5433:5432"` in `docker-compose.yml` and `5432` to `5433` in `.env` |
-| `database "waypoint_test" does not exist` | The Docker volume was made before that script existed | `docker compose down -v`, then `up -d` (deletes your data) |
+| `database "jobassist_test" does not exist` | The Docker volume was made before that script existed | `docker compose down -v`, then `up -d` (deletes your data) |
 | `relation "jobs" does not exist` | Migrations haven't run | `python -m db.migrate` |
 | `The database already has jobs` (seed) | Demo data only loads into an empty database | `python -m db.migrate --reset` first, if you really want the demo |
 | `ModuleNotFoundError: app` | Wrong folder | `cd backend` |
@@ -448,7 +448,7 @@ which are deleted after 30 days.
 Looking inside the database:
 
 ```
-docker compose exec db psql -U waypoint
+docker compose exec db psql -U jobassist
 ```
 
 Try `\dt` (tables), `\d jobs` (one table), `SELECT title, match_score FROM jobs ORDER BY match_score DESC LIMIT 10;`,

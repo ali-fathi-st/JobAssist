@@ -19,8 +19,8 @@ import { WORK_ARRANGEMENT_LABEL } from "../lib/status.js";
 
 initShell();
 
-// ---- "How Waypoint works" guide: shown until the user hides it ----
-const HOWTO_KEY = "waypoint.howto-hidden";
+// ---- "How JobAssist works" guide: shown until the user hides it ----
+const HOWTO_KEY = "jobassist.howto-hidden";
 const howto = $("#howto");
 try {
   howto.hidden = localStorage.getItem(HOWTO_KEY) === "1";

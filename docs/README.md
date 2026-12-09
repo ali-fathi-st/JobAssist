@@ -1,4 +1,4 @@
-# Waypoint documentation
+# JobAssist documentation
 
 Read them in order the first time; after that, jump to what you need.
 

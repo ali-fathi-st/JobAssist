@@ -1,5 +1,5 @@
 -- Your profile: what the match score compares each job against.
--- One profile (Waypoint is single-user for now). Lists that are just text
+-- One profile (JobAssist is single-user for now). Lists that are just text
 -- use text[]; lists of records get their own table, kept in order by position.
 
 CREATE TABLE candidate_profile (

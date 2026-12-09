@@ -1,10 +1,10 @@
-# Waypoint
+# JobAssist
 
 A job search tracker. It collects job postings, ranks them against your
 profile and explains every score, then tracks each application from
 "saved" to "offer", with follow-up reminders.
 
-**Site:** https://ali-fathi-st.github.io/waypoint/
+**Site:** https://ali-fathi-st.github.io/JobAssist/
 
 Visitors see fictional sample data; nothing they click is real or sent
 anywhere. To see **your** data there, run the backend on your computer and
@@ -31,7 +31,7 @@ choose Settings → Developer → Your backend → Connect
 
 Two rules are built into the design:
 
-1. **Waypoint never applies for you.** You apply on the employer's site, then
+1. **JobAssist never applies for you.** You apply on the employer's site, then
    click "Record as applied" and confirm you did it.
 2. **Nothing is invented.** Scores come from your profile, and the sample data
    is clearly labelled as fictional.
@@ -42,8 +42,8 @@ You need [Python](https://www.python.org/downloads/) (already on most Macs and
 Linux) or [Node.js](https://nodejs.org/).
 
 ```bash
-git clone https://github.com/ali-fathi-st/waypoint.git
-cd waypoint
+git clone https://github.com/ali-fathi-st/JobAssist.git
+cd JobAssist
 python3 -m http.server 8080 --directory frontend
 ```
 

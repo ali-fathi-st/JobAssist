@@ -437,7 +437,7 @@ Enough to connect `listJobs` in hybrid mode (see
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title="Waypoint API")
+app = FastAPI(title="JobAssist API")
 
 app.add_middleware(
     CORSMiddleware,
@@ -466,6 +466,6 @@ with cookies.
 | Where the site runs | Origin to allow |
 | --- | --- |
 | Your computer | `http://localhost:8080` (whatever port you use) |
-| GitHub Pages | `https://ali-fathi-st.github.io` (no `/waypoint` path: an origin never includes one) |
+| GitHub Pages | `https://ali-fathi-st.github.io` (no `/JobAssist` path: an origin never includes one) |
 
 Next: [07 Connecting the backend](07-connecting-the-backend.md)

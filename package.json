@@ -1,5 +1,5 @@
 {
-  "name": "waypoint",
+  "name": "jobassist",
   "private": true,
   "description": "Job search and application tracker. Frontend in frontend/, backend in backend/.",
   "type": "module",

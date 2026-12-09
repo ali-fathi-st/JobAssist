@@ -29,17 +29,17 @@ import { formatDate, todayDateOnly, toDateOnly } from "../lib/format.js";
 
 export const MOCK_SCENARIOS = ["normal", "empty", "slow", "error"];
 
-const SCENARIO_KEY = "waypoint.mock-scenario";
+const SCENARIO_KEY = "jobassist.mock-scenario";
 
-const DB_KEY = "waypoint.mock-db.v1";
+const DB_KEY = "jobassist.mock-db.v1";
 
-export const MOCK_SCENARIO_EVENT = "waypoint:mock-scenario";
+export const MOCK_SCENARIO_EVENT = "jobassist:mock-scenario";
 
 function browserStorage() {
   try {
     if (typeof window === "undefined") return null;
     const s = window.localStorage;
-    const probe = "__waypoint_probe__";
+    const probe = "__jobassist_probe__";
     s.setItem(probe, "1");
     s.removeItem(probe);
     return s;

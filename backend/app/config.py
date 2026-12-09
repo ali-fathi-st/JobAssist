@@ -13,8 +13,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    database_url: str = "postgresql://waypoint:waypoint@localhost:5432/waypoint"
-    test_database_url: str = "postgresql://waypoint:waypoint@localhost:5432/waypoint_test"
+    database_url: str = "postgresql://jobassist:jobassist@localhost:5432/jobassist"
+    test_database_url: str = "postgresql://jobassist:jobassist@localhost:5432/jobassist_test"
     # Comma-separated list of website origins allowed to call the API.
     cors_origins: str = "http://localhost:8080,https://ali-fathi-st.github.io"
     # Host names this API answers to. Blocks "DNS rebinding" tricks against a local server.

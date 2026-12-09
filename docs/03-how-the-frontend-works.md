@@ -134,9 +134,9 @@ Helpers: `getParam`, `getParams`, `setParams` in `js/lib/url.js`.
 
 | Key (localStorage) | What |
 | --- | --- |
-| `waypoint.mock-db.v1` | The sample data, including your changes |
-| `waypoint.mock-scenario` | Normal / empty / slow / error (Settings → Developer) |
-| `waypoint.howto-hidden` | You hid the "How Waypoint works" guide |
+| `jobassist.mock-db.v1` | The sample data, including your changes |
+| `jobassist.mock-scenario` | Normal / empty / slow / error (Settings → Developer) |
+| `jobassist.howto-hidden` | You hid the "How JobAssist works" guide |
 
 Nothing else is stored, and nothing leaves your browser in mock mode.
 

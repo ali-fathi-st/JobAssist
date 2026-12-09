@@ -49,7 +49,7 @@ function brand() {
     "a",
     { href: "index.html", class: "brand" },
     h("img", { src: "assets/logo.svg", alt: "" }),
-    "Waypoint",
+    "JobAssist",
   );
 }
 

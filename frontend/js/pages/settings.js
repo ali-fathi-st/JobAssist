@@ -320,7 +320,7 @@ $("#export").addEventListener("click", async (e) => {
     try {
       const blob = await api.exportData();
       const outcome = await saveFile(
-        `waypoint-export-${new Date().toISOString().slice(0, 10)}.json`,
+        `jobassist-export-${new Date().toISOString().slice(0, 10)}.json`,
         blob,
       );
       if (outcome === "saved") toast.success("Export downloaded");

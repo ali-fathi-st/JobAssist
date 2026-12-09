@@ -82,5 +82,5 @@ Do this after changing a page (5 minutes). Start the local server
 ## What was tested before publishing
 
 The first version was checked by an automated browser run of the whole
-checklist above, at desktop and phone sizes, served under `/waypoint/` exactly
+checklist above, at desktop and phone sizes, served under `/JobAssist/` exactly
 like GitHub Pages, with zero console errors and no sideways scrolling.

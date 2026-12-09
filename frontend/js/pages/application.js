@@ -73,7 +73,7 @@ function fillDocumentSelect(select, type, value) {
 }
 
 function renderHeader() {
-  document.title = `${app.job.title} | Waypoint`;
+  document.title = `${app.job.title} | JobAssist`;
   $("#app-title").textContent = app.job.title;
   render(
     $("#app-meta"),

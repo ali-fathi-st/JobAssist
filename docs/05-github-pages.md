@@ -1,7 +1,7 @@
 # 5. Publishing on GitHub Pages
 
 GitHub Pages hosts the website for free at
-**https://ali-fathi-st.github.io/waypoint/**. It only serves files. It can't run
+**https://ali-fathi-st.github.io/JobAssist/**. It only serves files. It can't run
 a backend, which is why the site runs on sample data until the FastAPI server
 is hosted somewhere else.
 
@@ -19,7 +19,7 @@ stay in the repository but never appear on the site.
 
 ## One-time setup
 
-1. Open the repository on GitHub: https://github.com/ali-fathi-st/waypoint
+1. Open the repository on GitHub: https://github.com/ali-fathi-st/JobAssist
 2. Click **Settings** (top bar) → **Pages** (left menu).
 3. Under **Build and deployment → Source**, choose **GitHub Actions**.
 4. That's it. There's nothing else to configure.
@@ -59,7 +59,7 @@ git push
 
 ## Rules that keep the site working on Pages
 
-The site lives at `/waypoint/`, not at the root of the domain. So:
+The site lives at `/JobAssist/`, not at the root of the domain. So:
 
 - **Always use relative links:** `href="jobs.html"`, `src="js/pages/jobs.js"`.
   Never start a path with `/` (`/jobs.html` would point to

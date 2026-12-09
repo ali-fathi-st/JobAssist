@@ -5,7 +5,7 @@ looks, JavaScript is behaviour and data.** They never mix (two small,
 documented exceptions are noted below).
 
 ```
-waypoint/
+JobAssist/
 ├── README.md                  Start here
 ├── package.json               Only for running tests (no dependencies)
 ├── .gitignore                 Files git should never commit
@@ -97,14 +97,14 @@ js/
 
 | File | What |
 | --- | --- |
-| `logo.svg` | The Waypoint mark (also the browser-tab icon) |
+| `logo.svg` | The JobAssist mark (also the browser-tab icon) |
 | `fonts/Geist-Variable.woff2` | The Geist typeface, served locally so nothing loads from other sites |
 | `fonts/Geist-LICENSE.txt` | Its license (SIL Open Font License) |
 
 ### The two exceptions to "never mix"
 
 1. **`404.html` has its styles inline.** GitHub Pages shows it for wrong
-   addresses at any depth (`/waypoint/a/b/c`), where relative links to `css/`
+   addresses at any depth (`/JobAssist/a/b/c`), where relative links to `css/`
    would break.
 2. **Bar widths are set inline from JavaScript** (`style="width: 72%"`) for
    the match-score bars, because the width *is* the data.

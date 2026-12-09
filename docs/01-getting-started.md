@@ -16,8 +16,8 @@ minutes, and you don't need to install any packages.
 ## 1. Download the code
 
 ```bash
-git clone https://github.com/ali-fathi-st/waypoint.git
-cd waypoint
+git clone https://github.com/ali-fathi-st/JobAssist.git
+cd JobAssist
 ```
 
 ## 2. Start a local web server
@@ -42,7 +42,7 @@ py -m http.server 8080 --directory frontend
 npx serve frontend
 ```
 
-**VS Code:** open the `waypoint` folder, right-click `frontend/index.html`, and
+**VS Code:** open the `JobAssist` folder, right-click `frontend/index.html`, and
 choose **Open with Live Server**.
 
 ## 3. Open the site
@@ -69,7 +69,7 @@ page would load without any data. A local server serves the files over
    The address bar updates, so you can bookmark a filtered view.
 3. **Open a job**: the "Match score" panel shows how every point is earned.
 4. **Start application**, then **Record as applied**. You'll be asked to
-   confirm you applied on the employer's site. Waypoint never applies for you.
+   confirm you applied on the employer's site. JobAssist never applies for you.
 5. **Applications**: switch between Board and Table.
 6. **Settings → Developer**: switch to "Empty", "Slow" or "Error" to see how
    every page handles those situations. Switch back to "Normal" afterwards.

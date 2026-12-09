@@ -1,1 +1,1 @@
-"""Waypoint API."""
+"""JobAssist API."""

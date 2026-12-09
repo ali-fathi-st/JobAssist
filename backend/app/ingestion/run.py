@@ -41,7 +41,7 @@ from app.services.area import in_area, user_area
 from app.services.matching import rescore
 from app.util import new_id, utc_now
 
-log = logging.getLogger("waypoint.ingestion")
+log = logging.getLogger("jobassist.ingestion")
 RAW_RETENTION_DAYS = 30
 
 

@@ -1,6 +1,6 @@
 # Backend
 
-The FastAPI server behind Waypoint: PostgreSQL for storage, real job
+The FastAPI server behind JobAssist: PostgreSQL for storage, real job
 collection (Government of Alberta feeds, Ashby, Greenhouse, Lever, Adzuna),
 explainable match scores, and every endpoint the website uses (docs/06).
 
@@ -40,7 +40,7 @@ pytest                                    # run the tests
 | Database access | psycopg 3 with plain SQL | Every query is visible; the database enforces the key rules |
 | Migrations | Numbered `.sql` files, applied by `db/migrate.py` | Just SQL |
 | Job sources | Official public APIs only, via httpx | |
-| Tests | pytest, against a separate `waypoint_test` database | |
+| Tests | pytest, against a separate `jobassist_test` database | |
 
 ## Layout
 
@@ -78,7 +78,7 @@ From [docs/06](../docs/06-api-contract.md), in short:
 
 - One application per job (409 on a duplicate).
 - "Applied" only via `POST /applications/{id}/confirm-submission`; a PATCH
-  that tries to set it gets 422. Waypoint never submits applications.
+  that tries to set it gets 422. JobAssist never submits applications.
 - Only the allowed status moves; closed applications stay closed.
 - Follow-ups only for applied/interviewing applications; cleared on close.
 - Every change writes an application event (the timeline).

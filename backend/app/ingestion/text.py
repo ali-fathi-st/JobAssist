@@ -1,7 +1,7 @@
 """
 Turn job-board HTML into plain text, and small normalizing helpers.
 
-Descriptions from other websites are untrusted. Waypoint stores and returns
+Descriptions from other websites are untrusted. JobAssist stores and returns
 them as plain text only (tags removed here), and the website always inserts
 text as text, so nothing in a posting can run as code. Nothing in a posting
 is ever treated as an instruction either: it's data to read and score.

@@ -89,7 +89,7 @@ def update_settings(body: SettingsUpdate, db: psycopg.Connection = Depends(get_d
 
 @router.get("/export")
 def export_data(db: psycopg.Connection = Depends(get_db)) -> Response:
-    """Everything Waypoint holds about you, as one JSON file."""
+    """Everything JobAssist holds about you, as one JSON file."""
     jobs = [row_to_job(r).model_dump(mode="json") for r in db.execute(SELECT_JOB + " ORDER BY j.first_seen_at DESC")]
     payload = {
         "exported_at": utc_now().isoformat(),
@@ -102,7 +102,7 @@ def export_data(db: psycopg.Connection = Depends(get_db)) -> Response:
     return Response(
         content=json.dumps(payload, indent=2, ensure_ascii=False),
         media_type="application/json",
-        headers={"Content-Disposition": f'attachment; filename="waypoint-export-{date.today()}.json"'},
+        headers={"Content-Disposition": f'attachment; filename="jobassist-export-{date.today()}.json"'},
     )
 
 

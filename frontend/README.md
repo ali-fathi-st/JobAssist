@@ -1,6 +1,6 @@
 # Frontend
 
-The Waypoint website: plain HTML, CSS and JavaScript, with no build step and
+The JobAssist website: plain HTML, CSS and JavaScript, with no build step and
 no dependencies. This folder is exactly what GitHub Pages publishes.
 
 ```

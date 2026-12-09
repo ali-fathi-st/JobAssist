@@ -1,7 +1,7 @@
 """
 Shared test setup.
 
-Tests run against the TEST database (TEST_DATABASE_URL, default waypoint_test),
+Tests run against the TEST database (TEST_DATABASE_URL, default jobassist_test),
 never your real one. Before each test that uses a database fixture, the test
 database is wiped and migrated; `client` and `db` also load the fictional demo
 data, so every test starts from the same known state. Uploaded files go to a
