@@ -23,7 +23,9 @@ JobAssist/
 
 | File | Address | What it shows |
 | --- | --- | --- |
-| `index.html` | `/` | Dashboard: summary numbers, jobs worth reviewing, chart, recent activity |
+| `index.html` | `/` | Landing page (public): real jobs near the visitor, Apply and See original posting |
+| `dashboard.html` | `/dashboard.html` | Dashboard (signed in): summary numbers, jobs worth reviewing, chart, recent activity |
+| `signin.html` | `/signin.html` | Sign in, create account, reset password (Supabase) |
 | `jobs.html` | `/jobs.html?q=analyst&min=70` | All jobs, with search and filters |
 | `job.html` | `/job.html?id=job_001` | One job: description, match breakdown, skills |
 | `applications.html` | `/applications.html?view=table` | All applications, as a board or a table |
@@ -81,7 +83,7 @@ js/
 │   ├── tag-input.js   Chips input (titles, locations, keywords)
 │   └── save-file.js   Download the data export
 └── pages/             One script per HTML page (same name)
-    ├── dashboard.js   for index.html
+    ├── dashboard.js   for dashboard.html
     ├── jobs.js, job.js, applications.js, application.js,
     └── documents.js, profile.js, settings.js
 ```

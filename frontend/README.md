@@ -4,7 +4,7 @@ The JobAssist website: plain HTML, CSS and JavaScript, with no build step and
 no dependencies. This folder is exactly what GitHub Pages publishes.
 
 ```
-*.html        one file per page (index.html is the dashboard)
+*.html        one file per page (index.html is the public landing page; dashboard.html is the dashboard)
 css/          tokens → base → layout → components → pages
 js/config.js  sample data or your backend: the only setting to change
 js/api/       getting data (mock or FastAPI)

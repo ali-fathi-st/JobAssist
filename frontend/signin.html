@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in | JobAssist</title>
+    <meta name="description" content="Sign in to JobAssist, or create a free account." />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body data-page="signin" class="site">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a href="index.html" class="brand">
+          <img src="assets/logo.svg" alt="" />JobAssist
+        </a>
+        <a class="btn btn--ghost" href="index.html">Browse jobs</a>
+      </div>
+    </header>
+
+    <main id="main" class="site-main auth-main" tabindex="-1">
+      <section class="panel panel__body auth-card" aria-labelledby="auth-title">
+        <!-- Filled in by js/pages/signin.js for the current mode. -->
+        <h1 id="auth-title">Sign in</h1>
+        <div id="auth-content" role="status">Loading…</div>
+      </section>
+    </main>
+
+    <script type="module" src="js/pages/signin.js"></script>
+  </body>
+</html>

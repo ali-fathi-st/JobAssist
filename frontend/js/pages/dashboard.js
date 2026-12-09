@@ -1,5 +1,5 @@
 /**
- * Dashboard (index.html): summary numbers, jobs worth reviewing, a chart of
+ * Dashboard (dashboard.html): summary numbers, jobs worth reviewing, a chart of
  * jobs found per day, and recent activity.
  */
 import { initShell } from "../ui/shell.js";

@@ -1,14 +1,16 @@
 """
-Collect real job postings in the Edmonton area and save them as one JSON file
-for the public "Edmonton jobs" page (frontend/edmonton.html).
+Collect real job postings in Alberta's cities and save them as one JSON file
+for the public landing page (frontend/index.html), which shows visitors the
+jobs nearest to where their browser says they are.
 
     cd backend
-    python scripts/export_edmonton_jobs.py              writes ../frontend/data/edmonton-jobs.json
-    python scripts/export_edmonton_jobs.py --out x.json writes somewhere else
+    python scripts/export_public_jobs.py              writes ../frontend/data/jobs.json
+    python scripts/export_public_jobs.py --out x.json writes somewhere else
 
 No database and no keys needed: it reads the same official boards and feeds
 as the collector (app/ingestion/sources), one polite request at a time, and
-keeps only postings whose location names Edmonton or a nearby community.
+keeps only postings whose location names one of the AREAS below. Each job is
+tagged with the areas it's in.
 
 The website publishes this file; it never calls the job boards itself. The
 "Deploy site to GitHub Pages" workflow runs this script before every deploy
@@ -37,41 +39,61 @@ from app.ingestion.sources import ADAPTERS  # noqa: E402
 from app.ingestion.sources.base import Http, Invalid, Posting, SourceError  # noqa: E402
 from app.ingestion.text import norm  # noqa: E402
 
-DEFAULT_OUT = Path(__file__).resolve().parents[2] / "frontend" / "data" / "edmonton-jobs.json"
+DEFAULT_OUT = Path(__file__).resolve().parents[2] / "frontend" / "data" / "jobs.json"
+
+# Each area: a centre point (the website picks the area nearest the visitor)
+# and the place names that put a posting in it. Names are matched in
+# lowercase anywhere in the posting's location.
+AREAS = [
+    {"id": "edmonton", "name": "Edmonton", "lat": 53.5461, "lon": -113.4938, "places": [
+        "edmonton", "st. albert", "st albert", "sherwood park", "strathcona county", "spruce grove",
+        "stony plain", "leduc", "nisku", "fort saskatchewan", "beaumont", "devon", "morinville",
+        "parkland county", "sturgeon county", "gibbons", "bon accord", "redwater"]},
+    {"id": "calgary", "name": "Calgary", "lat": 51.0447, "lon": -114.0719, "places": [
+        "calgary", "airdrie", "cochrane", "chestermere", "okotoks", "high river", "strathmore",
+        "rocky view", "foothills county"]},
+    {"id": "red-deer", "name": "Red Deer", "lat": 52.2690, "lon": -113.8116, "places": [
+        "red deer", "sylvan lake", "lacombe", "blackfalds", "innisfail", "olds", "ponoka"]},
+    {"id": "lethbridge", "name": "Lethbridge", "lat": 49.6956, "lon": -112.8451, "places": [
+        "lethbridge", "coaldale", "taber", "cardston", "fort macleod", "pincher creek"]},
+    {"id": "medicine-hat", "name": "Medicine Hat", "lat": 50.0405, "lon": -110.6764, "places": [
+        "medicine hat", "brooks", "redcliff"]},
+    {"id": "grande-prairie", "name": "Grande Prairie", "lat": 55.1707, "lon": -118.7947, "places": [
+        "grande prairie", "peace river", "valleyview", "fairview", "high level", "grande cache"]},
+    {"id": "fort-mcmurray", "name": "Fort McMurray", "lat": 56.7267, "lon": -111.3790, "places": [
+        "fort mcmurray", "wood buffalo", "lac la biche", "cold lake", "bonnyville"]},
+]  # fmt: skip
 
 # Government of Alberta feeds are keyword searches that return the newest
-# ~20 matches each, so several broad keywords together cover far more jobs.
+# ~20 matches each, so many broad keywords together cover far more jobs.
 GOA = "https://jobpostings.alberta.ca/feeds/{}/?locale=en_US"
 GOA_KEYWORDS = [
-    "edmonton", "administrative", "analyst", "business", "clerk", "coordinator", "customer%20service",
-    "data", "engineer", "finance", "health", "information%20technology", "it", "legal", "manager",
-    "nurse", "officer", "policy", "social", "systems", "technician", "technology",
+    "edmonton", "calgary", "red%20deer", "lethbridge", "medicine%20hat", "grande%20prairie",
+    "fort%20mcmurray", "administrative", "analyst", "business", "clerk", "coordinator",
+    "customer%20service", "data", "engineer", "finance", "health", "information%20technology", "it",
+    "legal", "manager", "nurse", "officer", "policy", "social", "systems", "technician", "technology",
 ]  # fmt: skip
 
 # Each entry: (source, identifier, label shown on the page). Every board here
-# was checked on 2026-12-09 and had Edmonton postings. Add boards the same way;
-# try them first with:  python -m app.ingestion.check ashby <name> --near Edmonton
+# was checked on 2026-12-09 and had postings in at least one area. Add boards
+# the same way; try them first with:
+#   python -m app.ingestion.check ashby <name> --near Edmonton Calgary
 SOURCES = [
     *[("rss", GOA.format(k), "Government of Alberta jobs") for k in GOA_KEYWORDS],
     ("ashby", "jobber", "Jobber careers"),
     ("ashby", "neofinancial", "Neo Financial careers"),
+    ("ashby", "benevity", "Benevity careers"),
     ("ashby", "cohere", "Cohere careers"),
     ("greenhouse", "samsara", "Samsara careers"),
+    ("greenhouse", "orennia", "Orennia careers"),
 ]
-
-# Edmonton and the communities around it (the census metropolitan area).
-AREA = [
-    "edmonton", "st. albert", "st albert", "sherwood park", "strathcona county", "spruce grove",
-    "stony plain", "leduc", "nisku", "fort saskatchewan", "beaumont", "devon", "morinville",
-    "parkland county", "sturgeon county", "gibbons", "bon accord", "redwater", "legal, ab",
-]  # fmt: skip
 
 SUMMARY_CHARS = 240
 
 
-def in_edmonton_area(location: str | None) -> bool:
+def areas_for(location: str | None) -> list[str]:
     text = (location or "").lower()
-    return any(place in text for place in AREA)
+    return [a["id"] for a in AREAS if any(place in text for place in a["places"])]
 
 
 def summary(description: str) -> str:
@@ -83,12 +105,13 @@ def summary(description: str) -> str:
     return f"{cut}…"
 
 
-def to_public(p: Posting, source: str, label: str) -> dict:
+def to_public(p: Posting, source: str, label: str, areas: list[str]) -> dict:
     return {
         "id": hashlib.sha256(f"{source}|{p.source_job_id}".encode()).hexdigest()[:16],
         "title": p.title,
         "company": p.company_name.strip(),
         "location": p.location,
+        "areas": areas,
         "work_arrangement": p.work_arrangement,
         "employment_type": p.employment_type,
         "salary_min": p.salary_min,
@@ -104,8 +127,7 @@ def to_public(p: Posting, source: str, label: str) -> dict:
 
 def same_job_key(job: dict) -> str:
     """The same job listed by two feeds (or two boards) gets the same key."""
-    city = norm((job["location"] or "").split(",")[0])
-    return f"{norm(job['company'])}|{norm(job['title'])}|{city}"
+    return f"{norm(job['company'])}|{norm(job['title'])}|{norm(job['location'] or '')}"
 
 
 def collect(sources=SOURCES, http: Http | None = None) -> dict:
@@ -126,9 +148,10 @@ def collect(sources=SOURCES, http: Http | None = None) -> dict:
                 posting = adapter.normalize(raw, identifier, context)
             except (Invalid, KeyError, TypeError, ValueError):
                 continue  # unusable posting: leave it out rather than guess
-            if not in_edmonton_area(posting.location):
+            areas = areas_for(posting.location)
+            if not areas:
                 continue
-            job = to_public(posting, source, label)
+            job = to_public(posting, source, label, areas)
             key = same_job_key(job)
             if key not in jobs:
                 jobs[key] = job
@@ -141,7 +164,10 @@ def collect(sources=SOURCES, http: Http | None = None) -> dict:
     ordered = sorted(jobs.values(), key=lambda j: j["posted_at"] or "", reverse=True)
     return {
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
-        "area": "Edmonton, AB and nearby communities",
+        "areas": [
+            {k: a[k] for k in ("id", "name", "lat", "lon")} | {"count": sum(a["id"] in j["areas"] for j in ordered)}
+            for a in AREAS
+        ],
         "sources": list(report.values()),
         "jobs": ordered,
     }
@@ -158,8 +184,9 @@ def main() -> None:
     for line in data["sources"]:
         mark = "✓" if line["ok"] else "✗"
         extra = f"  ({'; '.join(line['errors'])})" if line["errors"] else ""
-        print(f"{mark} {line['name']}: {line['count']} Edmonton-area jobs{extra}")
-    print(f"\n{len(data['jobs'])} jobs written to {args.out}")
+        print(f"{mark} {line['name']}: {line['count']} jobs{extra}")
+    print("\n" + ", ".join(f"{a['name']} {a['count']}" for a in data["areas"]))
+    print(f"{len(data['jobs'])} jobs written to {args.out}")
 
 
 if __name__ == "__main__":

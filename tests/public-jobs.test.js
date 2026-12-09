@@ -1,8 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  MAX_AREA_KM,
   companyCounts,
+  distanceKm,
   filterJobs,
+  nearestArea,
   safeUrl,
   sortJobs,
 } from "../frontend/js/lib/public-jobs.js";
@@ -44,4 +47,33 @@ test("only http(s) links are allowed", () => {
   assert.equal(safeUrl("javascript:alert(1)"), null);
   assert.equal(safeUrl("not a url"), null);
   assert.equal(safeUrl(undefined), null);
+});
+
+test("area filter keeps jobs tagged with that area", () => {
+  const jobs = [
+    { title: "A", company: "X", areas: ["edmonton"] },
+    { title: "B", company: "X", areas: ["calgary"] },
+    { title: "C", company: "X", areas: ["edmonton", "calgary"] },
+  ];
+  assert.deepEqual(filterJobs(jobs, { area: "calgary" }).map((j) => j.title), ["B", "C"]);
+  assert.equal(filterJobs(jobs, { area: "" }).length, 3);
+});
+
+test("picks the nearest area, with its distance", () => {
+  const areas = [
+    { id: "edmonton", lat: 53.5461, lon: -113.4938 },
+    { id: "calgary", lat: 51.0447, lon: -114.0719 },
+  ];
+  const stAlbert = nearestArea(areas, 53.6305, -113.6256);
+  assert.equal(stAlbert.area.id, "edmonton");
+  assert.ok(stAlbert.km < 15);
+  assert.equal(nearestArea(areas, 51.18, -114.47).area.id, "calgary"); // Cochrane
+  const toronto = nearestArea(areas, 43.65, -79.38);
+  assert.ok(toronto.km > MAX_AREA_KM, "far away is flagged as not covered");
+  assert.equal(nearestArea([], 0, 0), null);
+});
+
+test("Edmonton to Calgary is about 280 km", () => {
+  const km = distanceKm(53.5461, -113.4938, 51.0447, -114.0719);
+  assert.ok(km > 270 && km < 290, String(km));
 });

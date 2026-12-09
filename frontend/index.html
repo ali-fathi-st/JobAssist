@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Dashboard | JobAssist</title>
+    <title>JobAssist | Jobs near you</title>
     <meta
       name="description"
-      content="JobAssist: collect job postings, rank them against your profile, and track every application."
+      content="Real job postings near you in Alberta, collected daily from public job boards. Create a free account to track your applications."
     />
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/tokens.css" />
@@ -15,118 +15,100 @@
     <link rel="stylesheet" href="css/components.css" />
     <link rel="stylesheet" href="css/pages.css" />
   </head>
-  <body data-page="dashboard">
+  <body data-page="landing" class="site">
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="app">
-      <!-- Sidebar and mobile menu are added here by js/ui/shell.js -->
-      <div id="shell"></div>
 
-      <main id="main" class="main" tabindex="-1">
-        <header class="page-header">
-          <div>
-            <h1>Dashboard</h1>
-            <p class="page-header__desc">Where your job search stands today.</p>
-          </div>
-          <div class="page-header__actions">
-            <a class="btn btn--primary" href="jobs.html?status=new"
-              >Review new jobs</a
-            >
-          </div>
-        </header>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a href="index.html" class="brand">
+          <img src="assets/logo.svg" alt="" />JobAssist
+        </a>
+        <nav id="account-nav" class="site-header__actions" aria-label="Account">
+          <a class="btn btn--ghost" href="signin.html">Sign in</a>
+          <a class="btn btn--primary" href="signin.html?mode=signup">Create account</a>
+        </nav>
+      </div>
+    </header>
 
-        <div class="stack">
-          <!-- First-visit guide. Hidden once dismissed (remembered in this browser). -->
-          <section
-            class="panel howto"
-            id="howto"
-            aria-labelledby="howto-title"
-            hidden
-          >
-            <div class="panel__header">
-              <div>
-                <h2 id="howto-title">How JobAssist works</h2>
-                <p>Four steps from finding a job to following up.</p>
-              </div>
-              <button
-                type="button"
-                class="btn btn--ghost btn--sm"
-                id="howto-hide"
-              >
-                Hide
-              </button>
-            </div>
-            <div class="panel__body">
-              <ol>
-                <li>
-                  <strong>Fill in your profile</strong
-                  ><span
-                    >Your skills and target titles drive every match
-                    score.</span
-                  >
-                </li>
-                <li>
-                  <strong>Review jobs</strong
-                  ><span>Shortlist the good ones, dismiss the rest.</span>
-                </li>
-                <li>
-                  <strong>Apply on the employer's site</strong
-                  ><span
-                    >Then record it here. JobAssist never applies for you.</span
-                  >
-                </li>
-                <li>
-                  <strong>Follow up</strong
-                  ><span>A reminder appears 14 days after you apply.</span>
-                </li>
-              </ol>
-            </div>
-          </section>
+    <main id="main" class="site-main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title">Jobs near you</h1>
+        <p class="hero__lead">
+          Real postings from public job boards, updated every day. Apply on the
+          employer's site, and keep track of every application in JobAssist.
+        </p>
+        <p class="hero__where" id="where" aria-live="polite">
+          Finding jobs near you…
+        </p>
+      </section>
 
-          <div id="error"></div>
-
-          <section
-            class="panel stats"
-            id="stats"
-            aria-label="Summary"
-          ></section>
-
-          <div class="split split--thirds">
-            <div class="stack">
-              <section class="panel" aria-labelledby="review-title">
-                <div class="panel__header">
-                  <div>
-                    <h2 id="review-title">Worth reviewing</h2>
-                    <p>Your highest-scoring new jobs.</p>
-                  </div>
-                  <a class="btn btn--ghost btn--sm" href="jobs.html?status=new"
-                    >All new jobs</a
-                  >
-                </div>
-                <div id="to-review"></div>
-              </section>
-
-              <section class="panel" aria-labelledby="chart-title">
-                <div class="panel__header">
-                  <div>
-                    <h2 id="chart-title">Jobs found per day</h2>
-                    <p>New postings from all sources, last 14 days.</p>
-                  </div>
-                </div>
-                <div class="panel__body chart" id="chart"></div>
-              </section>
-            </div>
-
-            <section class="panel" aria-labelledby="activity-title">
-              <div class="panel__header">
-                <h2 id="activity-title">Recent activity</h2>
-              </div>
-              <div id="activity"></div>
-            </section>
-          </div>
+      <form
+        class="panel panel__body landing-filters"
+        id="filters"
+        role="search"
+        aria-label="Search jobs"
+      >
+        <div>
+          <label for="f-q">Search</label>
+          <input
+            class="input input--search"
+            id="f-q"
+            name="q"
+            type="search"
+            placeholder="Analyst, nurse, developer..."
+            autocomplete="off"
+          />
         </div>
-      </main>
-    </div>
+        <div>
+          <label for="f-area">Area</label>
+          <select class="select" id="f-area" name="area"></select>
+        </div>
+        <div class="landing-filters__locate">
+          <button type="button" class="btn" id="locate">
+            Use my location
+          </button>
+        </div>
+      </form>
 
-    <script type="module" src="js/pages/dashboard.js"></script>
+      <div id="error"></div>
+
+      <section aria-labelledby="results-count" class="results">
+        <p id="results-count" class="small ink-2" aria-live="polite">
+          Loading jobs...
+        </p>
+        <ul id="results" class="job-cards"></ul>
+        <div class="results__more">
+          <button type="button" class="btn" id="more" hidden>
+            Show more jobs
+          </button>
+        </div>
+      </section>
+
+      <section class="panel panel__body small ink-2" aria-labelledby="about-title">
+        <h2 id="about-title">Where these jobs come from</h2>
+        <p>
+          JobAssist reads official job feeds and company job boards once a day
+          and keeps postings in Alberta's cities. Each job shows a short
+          summary; the full posting, and the way to apply, are on the
+          employer's site. JobAssist never applies for you.
+        </p>
+        <p>
+          Your location stays in your browser: it's only used to pick the
+          nearest area, and it's never sent anywhere.
+        </p>
+        <ul id="sources" class="source-list"></ul>
+      </section>
+    </main>
+
+    <dialog class="dialog dialog--sm" id="apply-dialog" aria-labelledby="apply-title">
+      <div class="dialog__head">
+        <h2 id="apply-title">Apply</h2>
+        <p id="apply-job"></p>
+      </div>
+      <div class="dialog__body" id="apply-body"></div>
+      <div class="dialog__foot" id="apply-foot"></div>
+    </dialog>
+
+    <script type="module" src="js/pages/landing.js"></script>
   </body>
 </html>
