@@ -22,6 +22,11 @@ choose Settings → Developer → Your backend → Connect
 
 - **Dashboard**: where your search stands, new jobs worth a look, follow-ups due.
 - **Jobs**: search and filter postings; shortlist or dismiss them.
+- **Edmonton jobs**: real postings in Edmonton and nearby communities, collected
+  daily from the Government of Alberta's job feeds and company job boards. Anyone
+  visiting the site sees them; each one links to the employer's posting to apply.
+  Made by `backend/scripts/export_edmonton_jobs.py` (run it from `backend/` to
+  see the list on your own computer).
 - **Job page**: the full posting, plus a breakdown showing exactly how its match score adds up.
 - **Applications**: a board or table of everything you're pursuing.
 - **Application page**: timeline, notes, the résumé and cover letter you used, follow-up date, interviews.

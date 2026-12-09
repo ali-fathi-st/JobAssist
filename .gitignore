@@ -20,3 +20,6 @@ __pycache__/
 
 # Uploaded files (private)
 backend/storage/
+
+# Edmonton jobs list: made by backend/scripts/export_edmonton_jobs.py at deploy time
+frontend/data/edmonton-jobs.json

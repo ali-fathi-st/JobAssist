@@ -18,6 +18,12 @@ export const NAV_ITEMS = [
   },
   { page: "jobs", href: "jobs.html", label: "Jobs", icon: "jobs" },
   {
+    page: "edmonton",
+    href: "edmonton.html",
+    label: "Edmonton jobs",
+    icon: "map-pin",
+  },
+  {
     page: "applications",
     href: "applications.html",
     label: "Applications",
@@ -77,7 +83,16 @@ function navList(current) {
 }
 
 /** Small note saying where the data comes from. */
-function dataNote() {
+function dataNote(current) {
+  // The Edmonton jobs page always shows real postings, whatever the connection.
+  if (current === "edmonton") {
+    return h(
+      "span",
+      { class: "data-note" },
+      icon("map-pin"),
+      h("span", {}, "Real postings from public job boards, updated daily"),
+    );
+  }
   if (apiMode === "http") {
     return h(
       "a",
@@ -126,7 +141,7 @@ export function initShell() {
       ),
     ),
     h("nav", { class: "sidebar__nav", "aria-label": "Main" }, navList(current)),
-    h("div", { class: "sidebar__footer" }, dataNote()),
+    h("div", { class: "sidebar__footer" }, dataNote(current)),
   );
   // Clicking the dimmed area outside the menu closes it.
   drawer.addEventListener("click", (e) => {
@@ -143,7 +158,7 @@ export function initShell() {
         { class: "sidebar__nav", "aria-label": "Main" },
         navList(current),
       ),
-      h("div", { class: "sidebar__footer" }, dataNote()),
+      h("div", { class: "sidebar__footer" }, dataNote(current)),
     ),
     h(
       "div",

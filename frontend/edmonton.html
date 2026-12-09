@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Edmonton jobs | JobAssist</title>
+    <meta
+      name="description"
+      content="Real job postings in Edmonton and nearby communities, collected daily from public job boards. Apply on the employer's site."
+    />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body data-page="edmonton">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="app">
+      <!-- Sidebar and mobile menu are added here by js/ui/shell.js -->
+      <div id="shell"></div>
+
+      <main id="main" class="main" tabindex="-1">
+        <header class="page-header">
+          <div>
+            <h1>Edmonton jobs</h1>
+            <p class="page-header__desc">
+              Real postings in Edmonton and nearby communities, collected from
+              public job boards. Open a job to read it and apply on the
+              employer's site.
+            </p>
+            <p class="small muted" id="updated" aria-live="polite"></p>
+          </div>
+        </header>
+
+        <div class="stack">
+          <!-- Filters. Every change updates the address bar, so a filtered view can be shared. -->
+          <form
+            class="panel panel__body filters"
+            id="filters"
+            role="search"
+            aria-label="Filter Edmonton jobs"
+            data-collapsed="true"
+          >
+            <div class="filters__text">
+              <div>
+                <label for="f-q">Search</label>
+                <input
+                  class="input input--search"
+                  id="f-q"
+                  name="q"
+                  type="search"
+                  placeholder="Analyst, nurse, Jobber..."
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="btn btn--sm filters__toggle"
+              id="filters-toggle"
+              aria-expanded="false"
+              aria-controls="filters-more"
+            >
+              More filters
+            </button>
+
+            <div class="filters__selects filters__more" id="filters-more">
+              <div>
+                <label for="f-company">Employer</label>
+                <select class="select" id="f-company" name="company">
+                  <option value="">All employers</option>
+                </select>
+              </div>
+              <div>
+                <label for="f-type">Job type</label>
+                <select class="select" id="f-type" name="type">
+                  <option value="">Any type</option>
+                  <option value="full_time">Full-time</option>
+                  <option value="part_time">Part-time</option>
+                  <option value="contract">Contract</option>
+                  <option value="temporary">Temporary</option>
+                  <option value="internship">Internship</option>
+                </select>
+              </div>
+              <div>
+                <label for="f-sort">Sort by</label>
+                <select class="select" id="f-sort" name="sort">
+                  <option value="posted">Recently posted</option>
+                  <option value="salary">Highest salary</option>
+                  <option value="title">Title (A–Z)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <button
+                type="button"
+                class="btn btn--ghost btn--sm"
+                id="clear-filters"
+                hidden
+              >
+                Clear filters
+              </button>
+            </div>
+          </form>
+
+          <div id="error"></div>
+
+          <section class="panel" aria-labelledby="results-count">
+            <div class="panel__header">
+              <p id="results-count" class="small ink-2" aria-live="polite">
+                Loading jobs...
+              </p>
+            </div>
+            <div id="results"></div>
+            <nav
+              class="pagination"
+              id="pagination"
+              aria-label="Pagination"
+              hidden
+            >
+              <button type="button" class="btn btn--sm" id="prev-page">
+                Previous
+              </button>
+              <span id="page-label"></span>
+              <button type="button" class="btn btn--sm" id="next-page">
+                Next
+              </button>
+            </nav>
+          </section>
+
+          <section class="panel panel__body small ink-2" aria-labelledby="about-title">
+            <h2 id="about-title">Where these jobs come from</h2>
+            <p>
+              JobAssist reads official job feeds and company job boards once a
+              day and keeps postings whose location names Edmonton or a nearby
+              community. It shows a short summary; the full posting, and the
+              way to apply, are on the employer's site. JobAssist never applies
+              for you.
+            </p>
+            <ul id="sources" class="source-list"></ul>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="js/pages/edmonton.js"></script>
+  </body>
+</html>

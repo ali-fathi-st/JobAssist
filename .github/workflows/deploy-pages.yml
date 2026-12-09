@@ -1,4 +1,5 @@
-# Publishes the frontend/ folder to GitHub Pages every time main changes.
+# Publishes the frontend/ folder to GitHub Pages every time main changes,
+# and once a day so the Edmonton jobs list stays fresh.
 #
 # One-time setup on github.com: Settings > Pages > Build and deployment >
 # Source: "GitHub Actions". After that, every push to main runs the tests,
@@ -12,6 +13,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch: # adds a "Run workflow" button on the Actions tab
+  schedule:
+    - cron: "0 13 * * *" # daily at 13:00 UTC (6 or 7 a.m. in Edmonton) to refresh Edmonton jobs
 
 # Only one deployment at a time; a newer push waits for the current one.
 concurrency:
@@ -45,6 +48,18 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v6
+      # The Edmonton jobs page reads frontend/data/edmonton-jobs.json; make it
+      # fresh from the job boards. If this step fails the site still deploys,
+      # and that page says the list couldn't be loaded.
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Collect Edmonton jobs
+        continue-on-error: true
+        working-directory: backend
+        run: |
+          pip install -r requirements.txt
+          python scripts/export_edmonton_jobs.py
       - uses: actions/upload-pages-artifact@v5
         with:
           path: frontend # only the website is published, not docs/ or tests/
