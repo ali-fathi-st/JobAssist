@@ -1,10 +1,8 @@
 /**
  * Landing page (index.html): public, no account needed. Lists real jobs in
  * the area nearest the visitor (from the browser's location, if they allow
- * it), with two buttons on each job:
- *   Apply                  signed out: create an account or sign in first;
- *                          signed in: go to the employer's application.
- *   See original posting   opens the job on the employer's site.
+ * it). Each job's title and its "View and apply" button open the posting on
+ * the employer's own job board in a new tab. No account needed.
  *
  * The list is data/jobs.json (backend/scripts/export_public_jobs.py).
  * Postings come from other websites, so they're untrusted: everything is
@@ -13,12 +11,10 @@
 import { h, render, $, debounce } from "../lib/dom.js";
 import { getParams, setParams } from "../lib/url.js";
 import { icon } from "../ui/icons.js";
-import { closeButton } from "../ui/dialog.js";
 import { emptyState, loadingRows } from "../ui/states.js";
 import { formatDate, formatDateTime, formatRelative, formatSalary, pluralize } from "../lib/format.js";
 import { EMPLOYMENT_TYPE_LABEL } from "../lib/status.js";
 import { MAX_AREA_KM, filterJobs, nearestArea, safeUrl, sortJobs } from "../lib/public-jobs.js";
-import { accountsConfigured, hasStoredSession, signInUrl, storedEmail } from "../auth.js";
 
 const DATA_URL = "data/jobs.json";
 const PAGE_SIZE = 20;
@@ -28,18 +24,6 @@ const form = $("#filters");
 
 let data = null;
 let shown = PAGE_SIZE;
-
-const signedIn = () => hasStoredSession();
-
-// ---- Header: sign in / create account, or a way back to the app ----
-function renderAccountNav() {
-  if (!signedIn()) return; // the HTML already has Sign in + Create account
-  render(
-    $("#account-nav"),
-    h("span", { class: "small ink-2 site-header__email" }, storedEmail() ?? ""),
-    h("a", { class: "btn btn--primary", href: "dashboard.html" }, "Open dashboard"),
-  );
-}
 
 // ---- Remembering the area (a convenience; fine if storage is blocked) ----
 function savedArea() {
@@ -105,67 +89,6 @@ function locate({ fromButton = false } = {}) {
   );
 }
 
-// ---- Apply: account first, then the employer's site ----
-const dialog = $("#apply-dialog");
-dialog.querySelector(".dialog__head").append(closeButton(dialog));
-dialog.addEventListener("click", (e) => {
-  if (e.target === dialog) dialog.close();
-});
-
-function openApply(job) {
-  const url = safeUrl(job.url);
-  $("#apply-job").textContent = `${job.title} · ${job.company}`;
-  if (!signedIn()) {
-    const back = `index.html?apply=${encodeURIComponent(job.id)}`;
-    $("#apply-title").textContent = "Create an account to apply";
-    render(
-      $("#apply-body"),
-      h(
-        "p",
-        {},
-        "With a free JobAssist account you can track this application: when you applied, the résumé you sent, and when to follow up.",
-      ),
-      accountsConfigured
-        ? null
-        : h("p", { class: "small muted" }, "Accounts are being set up and will open soon."),
-    );
-    render(
-      $("#apply-foot"),
-      h("a", { class: "btn", href: signInUrl(back, "signin") }, "Sign in"),
-      h("a", { class: "btn btn--primary", href: signInUrl(back, "signup") }, "Create account"),
-    );
-  } else {
-    $("#apply-title").textContent = "Apply on the employer's site";
-    render(
-      $("#apply-body"),
-      h(
-        "p",
-        {},
-        `You'll apply on ${job.company}'s own site. JobAssist never applies for you. When you're done, record it in your applications so you know when to follow up.`,
-      ),
-    );
-    render(
-      $("#apply-foot"),
-      h("a", { class: "btn", href: "applications.html" }, "My applications"),
-      url
-        ? h(
-            "a",
-            {
-              class: "btn btn--primary",
-              href: url,
-              target: "_blank",
-              rel: "noopener noreferrer nofollow",
-              onclick: () => dialog.close(),
-            },
-            "Go to application",
-            icon("external"),
-          )
-        : null,
-    );
-  }
-  dialog.showModal();
-}
-
 // ---- Rendering ----
 function jobCard(job) {
   const url = safeUrl(job.url);
@@ -177,7 +100,11 @@ function jobCard(job) {
     h(
       "div",
       { class: "job-card__main" },
-      h("h3", { class: "job-card__title" }, job.title),
+      h(
+        "h3",
+        { class: "job-card__title" },
+        url ? h("a", { href: url, target: "_blank", rel: "noopener noreferrer nofollow" }, job.title) : job.title,
+      ),
       h(
         "div",
         { class: "meta" },
@@ -203,30 +130,20 @@ function jobCard(job) {
     h(
       "div",
       { class: "job-card__actions" },
-      h(
-        "button",
-        {
-          type: "button",
-          class: "btn btn--primary",
-          "aria-label": `Apply: ${job.title} at ${job.company}`,
-          onclick: () => openApply(job),
-        },
-        "Apply",
-      ),
       url
         ? h(
             "a",
             {
-              class: "btn",
+              class: "btn btn--primary",
               href: url,
               target: "_blank",
               rel: "noopener noreferrer nofollow",
-              "aria-label": `See the original posting for ${job.title} at ${job.company} (opens in a new tab)`,
+              "aria-label": `View and apply: ${job.title} at ${job.company}, on ${job.source_label} (opens in a new tab)`,
             },
-            "See original posting",
+            "View and apply",
             icon("external"),
           )
-        : null,
+        : h("span", { class: "small muted" }, "No link to the posting"),
     ),
   );
 }
@@ -324,7 +241,6 @@ async function load() {
     return;
   }
 
-  const applyId = getParams().apply; // read before update() rewrites the address bar
   const { fromUrl, remembered } = renderMeta();
   form.elements.q.value = getParams().q ?? "";
   if (fromUrl) setWhere(`Showing jobs in and around ${areaName(form.elements.area.value)}.`);
@@ -334,12 +250,6 @@ async function load() {
 
   // Use the browser's location unless the visitor picked an area themselves.
   if (!fromUrl && !remembered) locate();
-
-  // Coming back from sign-in to apply for a job.
-  if (applyId) {
-    const job = data.jobs.find((j) => j.id === applyId);
-    if (job) openApply(job);
-  }
 }
 
 // ---- Events ----
@@ -364,5 +274,4 @@ $("#more").addEventListener("click", () => {
   update();
 });
 
-renderAccountNav();
 load();

@@ -746,6 +746,13 @@ fieldset.field legend {
   font-size: var(--text-md);
   font-weight: 600;
 }
+.job-card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+.job-card__title a:hover {
+  text-decoration: underline;
+}
 .job-card__where {
   max-width: 28ch;
   overflow: hidden;

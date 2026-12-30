@@ -6,7 +6,7 @@
     <title>JobAssist | Jobs near you</title>
     <meta
       name="description"
-      content="Real job postings near you in Alberta, collected daily from public job boards. Create a free account to track your applications."
+      content="Real job postings near you in Alberta, collected daily from public job boards. Each job links to the employer's own posting."
     />
     <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/tokens.css" />
@@ -23,10 +23,6 @@
         <a href="index.html" class="brand">
           <img src="assets/logo.svg" alt="" />JobAssist
         </a>
-        <nav id="account-nav" class="site-header__actions" aria-label="Account">
-          <a class="btn btn--ghost" href="signin.html">Sign in</a>
-          <a class="btn btn--primary" href="signin.html?mode=signup">Create account</a>
-        </nav>
       </div>
     </header>
 
@@ -34,8 +30,8 @@
       <section class="hero" aria-labelledby="hero-title">
         <h1 id="hero-title">Jobs near you</h1>
         <p class="hero__lead">
-          Real postings from public job boards, updated every day. Apply on the
-          employer's site, and keep track of every application in JobAssist.
+          Real postings from public job boards, updated every day. Each job
+          takes you to the employer's own posting to apply.
         </p>
         <p class="hero__where" id="where" aria-live="polite">
           Finding jobs near you…
@@ -99,15 +95,6 @@
         <ul id="sources" class="source-list"></ul>
       </section>
     </main>
-
-    <dialog class="dialog dialog--sm" id="apply-dialog" aria-labelledby="apply-title">
-      <div class="dialog__head">
-        <h2 id="apply-title">Apply</h2>
-        <p id="apply-job"></p>
-      </div>
-      <div class="dialog__body" id="apply-body"></div>
-      <div class="dialog__foot" id="apply-foot"></div>
-    </dialog>
 
     <script type="module" src="js/pages/landing.js"></script>
   </body>
